@@ -1,0 +1,396 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS (Design System - Identidade Firjan Sapucaí)
+   ========================================================================== */
+:root {
+  /* [PALETA DE CORES CORPORATIVA] */
+  --blue-institutional: #004B87; /* Identidade fundamental, barra de títulos e botões mestres */
+  --blue-dynamic: #0072CE;       /* Chaves secundárias, links operacionais ativos, hover de botões */
+  --blue-ice-accent: #E2EBF4;    /* Realce de destaques e fundo de elementos dinâmicos */
+  --gray-slate: #708090;         /* Delimitações físicas, bordas estruturais e grades secundárias */
+  --gray-admin: #F4F5F7;         /* Fundo global e alternância (Zebra styling) */
+  
+  /* Estados de Elementos e Feedbacks */
+  --bg-card: #ffffff;
+  --text-main: #202529;          /* Grafite escuro para melhor contraste e legibilidade */
+  --text-muted: #535c68;
+  --success-color: #2e7d32;
+  --error-color: #c62828;
+  
+  /* Estrutura */
+  --font-stack: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --radius: 6px;                 /* Cantos padrão de sistemas corporativos */
+  --transition: all 0.25s ease-in-out;
+  --shadow-sm: 0 2px 4px rgba(0, 75, 135, 0.08);
+  --shadow: 0 4px 12px rgba(0, 75, 135, 0.12);
+}
+
+/* ==========================================================================
+   2. RESETS E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-stack);
+  background-color: var(--gray-admin);
+  color: var(--text-main);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. HEADER / NAVEGAÇÃO COMPARTILHADA
+   ========================================================================== */
+header {
+  background-color: var(--blue-institutional);
+  color: white;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  border-bottom: 3px solid var(--blue-dynamic);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.login-btn, .logout-btn {
+  background-color: transparent;
+  color: white;
+  padding: 8px 20px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid white;
+  transition: var(--transition);
+}
+
+.login-btn:hover, .logout-btn:hover {
+  background-color: var(--blue-ice-accent);
+  color: var(--blue-institutional);
+  border-color: var(--blue-ice-accent);
+}
+
+/* ==========================================================================
+   4. FORMULÁRIOS CORPORATIVOS E CARDS DE ESTRUTURA
+   ========================================================================== */
+.form-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-slate);
+  box-shadow: var(--shadow);
+}
+
+.form-card h2 {
+  color: var(--blue-institutional);
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--blue-ice-accent);
+  padding-bottom: 8px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--blue-institutional);
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select, 
+textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--gray-slate);
+  border-radius: var(--radius);
+  font-size: 14px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+  transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue-dynamic);
+  box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.15);
+}
+
+textarea { 
+  resize: vertical; 
+  min-height: 90px; 
+}
+
+/* ==========================================================================
+   5. BOTÕES DE AÇÃO E ELEMENTOS DE FLUXO
+   ========================================================================== */
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  gap: 15px;
+}
+
+button[type="submit"], .btn-submit {
+  background-color: var(--blue-institutional);
+  color: white;
+  border: none;
+  padding: 11px 30px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button[type="submit"]:hover, .btn-submit:hover { 
+  background-color: var(--blue-dynamic); 
+}
+
+button:disabled { 
+  background-color: var(--gray-slate); 
+  cursor: not-allowed; 
+}
+
+.btn-back {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 10px 20px;
+  border: 1px solid var(--gray-slate);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.btn-back:hover { 
+  background-color: #e9ecef; 
+}
+
+/* ==========================================================================
+   6. CAIXAS DE ALERTA DINÂMICAS (Retornos AJAX/JSON)
+   ========================================================================== */
+.alert-box {
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  display: none;
+  text-align: center;
+}
+
+.alert-success { 
+  background-color: #e8f5e9; 
+  color: var(--success-color); 
+  border: 1px solid #c8e6c9; 
+}
+
+.alert-danger { 
+  background-color: #ffebee; 
+  color: var(--error-color); 
+  border: 1px solid #ffcdd2; 
+}
+
+/* ==========================================================================
+   7. BARRA DE BUSCA E FILTROS (Módulo de Listagem)
+   ========================================================================== */
+.search-bar {
+  background-color: var(--bg-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: row; /* Garante que fiquem na mesma linha */
+  align-items: center;
+  justify-content: center;
+  gap: 12px; 
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--gray-slate);
+  width: 100%;
+}
+
+/* Distribuição de espaço proporcional para os campos */
+.search-bar input[type="text"] {
+  flex: 2; /* O campo de busca fica mais largo */
+  min-width: 150px;
+}
+
+.search-bar select {
+  flex: 1; /* Os selects dividem o espaço restante igualmente */
+  min-width: 130px;
+}
+
+.search-bar button {
+  flex: 0 0 auto; /* O botão mantém apenas o tamanho do seu próprio texto */
+  padding: 10px 24px;
+  background-color: var(--blue-institutional);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  transition: var(--transition);
+  height: 43px; /* Alinha a altura exata com os inputs */
+}
+
+.search-bar button:hover {
+  background-color: var(--blue-dynamic);
+}
+/* ==========================================================================
+   8. COMPONENTE: CARROSSEL & CARDS
+   ========================================================================== */
+.carousel {
+  position: relative;
+  max-width: 1000px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-slate);
+  box-shadow: var(--shadow);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.card {
+  min-width: 100%;
+  background-color: var(--bg-card);
+  overflow: hidden;
+}
+
+.card:nth-child(even) .card-content {
+  background-color: var(--gray-admin);
+}
+
+.card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 24px;
+}
+
+.card-content h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: var(--blue-institutional);
+}
+
+.card-content p {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+
+.card-content .date {
+  font-weight: bold;
+  color: var(--blue-dynamic);
+  font-size: 14px;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 75, 135, 0.75);
+  border: none;
+  color: white;
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-button.left { left: 15px; }
+.carousel-button.right { right: 15px; }
+
+/* ==========================================================================
+   9. RESPONSIVIDADE (Media Queries Universais)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Em tablets e celulares, os campos quebram linha elegantemente */
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch; /* Faz os campos ocuparem 100% da largura interna */
+    gap: 10px;
+  }
+  
+  .search-bar input[type="text"], 
+  .search-bar select, 
+  .search-bar button {
+    width: 100%;
+    flex: none; /* Desativa a proporção do desktop */
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .card img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions-row {
+    flex-direction: column-reverse;
+  }
+  
+  .btn-back, .btn-submit { 
+    width: 100%; 
+    text-align: center; 
+  }
+}
